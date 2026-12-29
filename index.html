@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>DELIVERY KALESH: ULTRA PRO MAX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 3D WebGL Canvas Mount -->
+  <div id="game-container"></div>
+
+  <!-- High-Speed Radial Anime Speed Lines -->
+  <div id="speed-lines" class="hidden"></div>
+
+  <!-- Red Challan Flash / Meme Freeze Overlay -->
+  <div id="screen-flash" class="hidden"></div>
+  <div id="meme-overlay" class="hidden">
+    <div id="meme-stamp" class="meme-stamp">EMOTIONAL DAMAGE!</div>
+    <div id="meme-sub" class="meme-sub">₹500 E-CHALLAN ISSUED</div>
+  </div>
+
+  <!-- YouTube Shorts 9:16 Crop Guide Overlay -->
+  <div id="shorts-overlay" class="hidden">
+    <div class="shorts-mask shorts-left"></div>
+    <div class="shorts-frame">
+      <div class="shorts-badge">🎥 9:16 SHORTS GUIDE</div>
+      <div class="shorts-watermark">DELIVERY KALESH • Play Free</div>
+    </div>
+    <div class="shorts-mask shorts-right"></div>
+  </div>
+
+  <!-- Floating 3D-Projected Comic Popups Container -->
+  <div id="comic-popups"></div>
+
+  <!-- WhatsApp Check-In & System Toast Stack -->
+  <div id="toast-stack"></div>
+
+  <!-- ==================== START SCREEN ==================== -->
+  <section id="start-screen" class="screen-overlay">
+    <div class="start-top-bar">
+      <div class="brand-pill">🇮🇳 100% PROCEDURAL 3D • 60 FPS</div>
+      <div class="top-actions">
+        <div id="best-record-badge" class="record-badge">🏆 BEST: 0 PTS</div>
+        <button id="btn-mute-start" class="nb-btn nb-btn-sm nb-yellow" type="button" title="Toggle Sound & Voice">🔊 SOUND ON</button>
+      </div>
+    </div>
+
+    <div class="start-layout">
+      <!-- Left Customization Panel -->
+      <div class="start-panel nb-card">
+        <div class="title-block">
+          <div class="subtitle-tag">SCOOTER CHAOS EDITION</div>
+          <h1 class="game-title">DELIVERY KALESH<span class="title-pro">ULTRA PRO MAX</span></h1>
+        </div>
+
+        <div class="form-row">
+          <label class="nb-label" for="player-name-input">RIDER KA NAAM</label>
+          <input id="player-name-input" class="nb-input" type="text" maxlength="18" value="Raju Rocket" placeholder="Raju Rocket" />
+        </div>
+
+        <div class="form-row">
+          <div class="nb-label">CHOOSE PARODY BRAND (LIVE 3D)</div>
+          <div id="brand-grid" class="brand-grid"></div>
+        </div>
+
+        <div class="form-row">
+          <div class="nb-label">GAME MODE</div>
+          <div id="mode-grid" class="mode-grid"></div>
+        </div>
+
+        <div class="form-row">
+          <div class="nb-label">SELECT INDIAN CITY (LIVE WORLD)</div>
+          <div id="city-grid" class="city-grid"></div>
+        </div>
+      </div>
+
+      <!-- Right Live Preview Info & CTA -->
+      <div class="start-right">
+        <div id="city-preview-card" class="nb-card city-preview-card">
+          <div class="preview-header">
+            <span id="preview-city-tag" class="nb-chip nb-cyan">CITY LIVE PREVIEW</span>
+            <span id="preview-weather-badge" class="nb-chip nb-yellow">☀️ SUNNY</span>
+          </div>
+          <h2 id="preview-city-name" class="preview-city-title">Kolkata: Rosogolla Express</h2>
+          <p id="preview-city-desc" class="preview-city-desc">Yellow Ambassadors, Howrah steel arch, trams &amp; pandal traffic.</p>
+          <div id="preview-brand-slogan" class="slogan-box">"10 min delivery ya 10 min kalesh"</div>
+        </div>
+
+        <div class="controls-mini nb-card">
+          <div class="controls-title">CONTROLS</div>
+          <div class="controls-list">
+            <span><b>W/S</b> or <b>↑/↓</b> Gas/Brake</span>
+            <span><b>A/D</b> or <b>←/→</b> Steer</span>
+            <span><b>SPACE</b> Nitro Boost</span>
+            <span><b>H</b> Desi Horn (Move Cows!)</span>
+            <span><b>F</b> Taunt</span>
+            <span><b>E/Q</b> Call Accept/Decline</span>
+            <span><b>C</b> Shorts Mode</span>
+            <span><b>P</b> Pause / Photo</span>
+          </div>
+        </div>
+
+        <button id="btn-start-game" class="nb-btn nb-btn-cta" type="button">
+          🛵 START KALESH!
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== IN-GAME HUD ==================== -->
+  <section id="game-hud" class="hidden">
+    <!-- Top HUD Bar -->
+    <div class="hud-top">
+      <div class="hud-left nb-card-sm">
+        <span id="hud-brand-badge" class="hud-brand">BlinkSHET</span>
+        <div class="hud-rider-meta">
+          <span id="hud-rider-name">Raju Rocket</span>
+          <span id="hud-city-name">Kolkata</span>
+        </div>
+      </div>
+
+      <div class="hud-center nb-card-sm">
+        <div id="hud-mode-label" class="hud-mode-pill">PARCEL RACE</div>
+        <div id="hud-objective-main" class="hud-objective-main">Grab the Parcel!</div>
+        <div class="hud-progress-track">
+          <div id="hud-progress-fill" class="hud-progress-fill"></div>
+        </div>
+        <div id="hud-objective-sub" class="hud-objective-sub">POS: 1st / 4 • 0m</div>
+      </div>
+
+      <div class="hud-right">
+        <div class="stat-pill nb-yellow">⚡ <span id="hud-score">0</span></div>
+        <div class="stat-pill nb-green">₹<span id="hud-tips">0</span></div>
+        <div class="stat-pill nb-red" id="hud-challan-pill">🚨 ₹<span id="hud-challans">0</span></div>
+        <div class="stat-pill nb-white hidden" id="hud-lives-pill">❤️❤️❤️</div>
+        <button id="btn-shorts-toggle" class="nb-btn nb-btn-sm nb-cyan" type="button" title="Shorts Mode (C)">🎥</button>
+        <button id="btn-mute-hud" class="nb-btn nb-btn-sm nb-yellow" type="button" title="Mute Sound/Voice">🔊</button>
+        <button id="btn-pause" class="nb-btn nb-btn-sm nb-white" type="button" title="Pause / Photo Mode (P)">⏸</button>
+      </div>
+    </div>
+
+    <!-- Approaching Signal Warning -->
+    <div id="signal-warning" class="signal-warning hidden">
+      <div class="signal-dots">
+        <span id="sig-dot-red" class="sig-dot"></span>
+        <span id="sig-dot-yel" class="sig-dot"></span>
+        <span id="sig-dot-grn" class="sig-dot"></span>
+      </div>
+      <div class="signal-text">
+        <div id="signal-status">RED LIGHT</div>
+        <div id="signal-timer">STOP! 3s</div>
+      </div>
+    </div>
+
+    <!-- WhatsApp Mid-Ride Check-in Banner -->
+    <div id="whatsapp-banner" class="whatsapp-banner hidden">
+      <div class="wa-header">
+        <span class="wa-app">💬 WhatsApp</span>
+        <span id="wa-sender" class="wa-sender">Customer</span>
+        <span class="wa-time">now</span>
+      </div>
+      <div id="wa-text" class="wa-text">Bhaiya extra chutney rakh liya na?</div>
+    </div>
+
+    <!-- Post-Delivery Customer Review Card -->
+    <div id="review-popup" class="review-popup nb-card-sm hidden">
+      <div class="review-top">
+        <span id="review-stars" class="review-stars">⭐⭐⭐⭐⭐</span>
+        <span id="review-tip" class="review-tip">+₹501 TIP!</span>
+      </div>
+      <div id="review-author" class="review-author">Sharma Ji Ka Beta</div>
+      <div id="review-text" class="review-text">"Fast delivery, almost as fast as my JEE rank!"</div>
+    </div>
+
+    <!-- Bottom Left Speedometer & Nitro -->
+    <div class="hud-bottom-left nb-card-sm">
+      <div class="speedo-gauge-wrap">
+        <svg class="speedo-arc" viewBox="0 0 120 68" aria-hidden="true">
+          <path class="speedo-track" d="M 12 60 A 48 48 0 0 1 108 60" />
+          <path id="hud-speed-arc" class="speedo-fill" d="M 12 60 A 48 48 0 0 1 108 60" />
+        </svg>
+        <div class="speed-row">
+          <span id="hud-speed" class="speed-num">0</span>
+          <span class="speed-unit">KM/H</span>
+        </div>
+      </div>
+      <div class="nitro-row">
+        <span class="nitro-label">🔥 NITRO</span>
+        <div class="nitro-track">
+          <div id="hud-nitro-fill" class="nitro-fill"></div>
+        </div>
+      </div>
+      <div class="quick-hints">
+        <span>[H] HORN</span>
+        <span>[F] TAUNT</span>
+        <span>[SPACE] NITRO</span>
+      </div>
+    </div>
+
+    <!-- Bottom Right Vibrating Customer Order Smartphone -->
+    <div id="phone-call-card" class="phone-call-card hidden">
+      <div class="phone-notch">
+        <span class="phone-speaker"></span>
+        <span id="phone-call-tag" class="phone-call-tag">📞 INCOMING ORDER</span>
+      </div>
+      <div class="phone-body">
+        <div class="caller-row">
+          <div id="caller-avatar" class="caller-avatar">🤓</div>
+          <div class="caller-info">
+            <div id="caller-name" class="caller-name">Sharma Ji Ka Beta</div>
+            <div id="caller-landmark" class="caller-landmark">📍 Near Howrah Bridge</div>
+          </div>
+          <div id="caller-tip" class="caller-tip">₹501</div>
+        </div>
+        <div id="caller-order" class="caller-order">1x IIT JEE Rank #1 Soup</div>
+        <div id="caller-note" class="caller-note">"Mera dost 99.9% laya hai, tu 2 min late kaise?"</div>
+        <div class="patience-track">
+          <div id="phone-patience-fill" class="patience-fill"></div>
+        </div>
+        <div class="phone-actions">
+          <button id="btn-call-accept" class="nb-btn nb-btn-sm nb-green" type="button">ACCEPT (E)</button>
+          <button id="btn-call-decline" class="nb-btn nb-btn-sm nb-red" type="button">DECLINE (Q)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Touch Controls (auto-shown on touch devices) -->
+    <div id="touch-controls" class="touch-controls hidden">
+      <div class="touch-left">
+        <button id="touch-steer-left" class="touch-btn touch-steer" type="button">◀</button>
+        <button id="touch-steer-right" class="touch-btn touch-steer" type="button">▶</button>
+      </div>
+      <div class="touch-right">
+        <div class="touch-sub-row">
+          <button id="touch-horn" class="touch-btn touch-mini nb-yellow" type="button">📢 HORN</button>
+          <button id="touch-taunt" class="touch-btn touch-mini nb-cyan" type="button">🤪 TAUNT</button>
+          <button id="touch-nitro" class="touch-btn touch-mini nb-orange" type="button">🔥 NITRO</button>
+        </div>
+        <div class="touch-drive-row">
+          <button id="touch-brake" class="touch-btn touch-pedals nb-red" type="button">BRAKE</button>
+          <button id="touch-gas" class="touch-btn touch-pedals nb-green" type="button">GAS 🚀</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAUSE & PHOTO MODE ==================== -->
+  <section id="pause-screen" class="screen-overlay modal-backdrop hidden">
+    <div id="pause-card" class="nb-card modal-card">
+      <h2 class="modal-title">CHAI BREAK (PAUSED)</h2>
+      <p class="modal-sub">Traffic police chai pee rahi hai. Take a breather or snap a thumbnail!</p>
+      <div class="modal-buttons">
+        <button id="btn-resume" class="nb-btn nb-green" type="button">▶ RESUME KALESH</button>
+        <button id="btn-photo-mode" class="nb-btn nb-cyan" type="button">📷 PHOTO MODE (HIDE UI)</button>
+        <button id="btn-restart-pause" class="nb-btn nb-yellow" type="button">🔄 RESTART RACE</button>
+        <button id="btn-menu-pause" class="nb-btn nb-white" type="button">🏠 SWITCH CITY / MENU</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="photo-mode-hint" class="photo-mode-hint hidden">
+    📷 PHOTO MODE — Press <b>P</b> or Tap anywhere to restore UI
+  </div>
+
+  <!-- ==================== PARODY RECEIPT END SCREEN ==================== -->
+  <section id="end-screen" class="screen-overlay modal-backdrop hidden">
+    <div class="receipt-wrapper">
+      <div class="receipt-paper">
+        <div class="receipt-banner" id="end-outcome-banner">DELIVERY COMPLETE!</div>
+        <div class="receipt-brand-header">
+          <div id="end-brand-name" class="receipt-brand">BlinkSHET</div>
+          <div class="receipt-meta">GSTIN: 420KALESH69 • TAX INVOICE (PARODY)</div>
+        </div>
+
+        <div class="receipt-divider">================================</div>
+
+        <div class="receipt-rows">
+          <div class="r-row"><span>RIDER:</span><strong id="end-rider">Raju Rocket</strong></div>
+          <div class="r-row"><span>CITY:</span><strong id="end-city">Kolkata</strong></div>
+          <div class="r-row"><span>MODE:</span><strong id="end-mode">Parcel Race</strong></div>
+          <div class="r-row"><span>TIME:</span><strong id="end-time">00:42.5</strong></div>
+          <div class="r-row"><span>KALESH SCORE:</span><strong id="end-score">4,200</strong></div>
+          <div class="r-row" id="end-highscore-row"><span>HIGH SCORE:</span><strong id="end-highscore">🏆 NEW RECORD!</strong></div>
+        </div>
+
+        <div class="receipt-divider">--------------------------------</div>
+
+        <div class="receipt-rows">
+          <div class="r-row r-pos"><span>TIPS EARNED:</span><strong id="end-tips">+₹750</strong></div>
+          <div class="r-row r-neg"><span>CHALLANS PAID:</span><strong id="end-challans">-₹500</strong></div>
+          <div class="r-row"><span>COWS HONKED:</span><strong id="end-cows">4 🐄</strong></div>
+          <div class="r-row"><span>CRASHES / BONKS:</span><strong id="end-crashes">2 💥</strong></div>
+          <div class="r-row"><span>STAR RATING:</span><strong id="end-stars">⭐⭐⭐⭐☆ (4.2)</strong></div>
+        </div>
+
+        <div class="receipt-review-box">
+          <div class="receipt-review-title">LATEST CUSTOMER REVIEW:</div>
+          <div id="end-review-text" class="receipt-review-text">"Food was shaken not stirred. 10/10 entertainment."</div>
+        </div>
+
+        <div class="receipt-ad-hooks">
+          <button id="btn-ad-double" class="nb-btn nb-btn-sm nb-yellow" type="button">🎬 2x TIPS (AD)</button>
+          <button id="btn-ad-revive" class="nb-btn nb-btn-sm nb-cyan" type="button">⚡ FREE REVIVE (AD)</button>
+        </div>
+
+        <div class="receipt-actions">
+          <button id="btn-play-again" class="nb-btn nb-green" type="button">🛵 PLAY AGAIN</button>
+          <button id="btn-switch-city" class="nb-btn nb-orange" type="button">🏙️ SWITCH CITY</button>
+          <button id="btn-copy-score" class="nb-btn nb-white" type="button">📋 COPY SCORE</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Three.js r128 Global Build (works offline via file:// and HTTP with zero build step) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
