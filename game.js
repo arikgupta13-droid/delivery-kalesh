@@ -11,6 +11,13 @@
   /* ==========================================================================
      1. CONFIG & CITIES
      ========================================================================== */
+  // Monetization Config: Paste your Adsterra/Monetag SmartLink URL in directAdUrl,
+  // or upload the repo to CrazyGames / Poki / Google AdSense H5 Games for auto-SDK ads.
+  const AD_CONFIG = {
+    directAdUrl: '',
+    rewardDurationSec: 5
+  };
+
   const BRANDS = [
     {
       id: 'blinkshet',
@@ -1244,7 +1251,7 @@
     const ids = [
       'game-container', 'speed-lines', 'screen-flash', 'meme-overlay', 'meme-stamp', 'meme-sub',
       'shorts-overlay', 'comic-popups', 'toast-stack',
-      'start-screen', 'best-record-badge', 'btn-mute-start', 'player-name-input',
+      'start-screen', 'best-record-badge', 'btn-ad-start', 'btn-mute-start', 'player-name-input',
       'brand-grid', 'mode-grid', 'city-grid',
       'preview-city-tag', 'preview-weather-badge', 'preview-city-name',
       'preview-city-desc', 'preview-brand-slogan', 'btn-start-game',
@@ -1266,7 +1273,9 @@
       'end-screen', 'end-outcome-banner', 'end-brand-name', 'end-rider', 'end-city', 'end-mode',
       'end-time', 'end-score', 'end-highscore', 'end-tips', 'end-challans', 'end-cows',
       'end-crashes', 'end-stars', 'end-review-text',
-      'btn-ad-double', 'btn-ad-revive', 'btn-play-again', 'btn-switch-city', 'btn-copy-score'
+      'btn-ad-double', 'btn-ad-revive', 'btn-play-again', 'btn-switch-city', 'btn-copy-score',
+      'ad-modal', 'ad-countdown', 'ad-brand-headline', 'ad-brand-copy',
+      'ad-progress-fill', 'btn-ad-claim', 'btn-ad-close'
     ];
     ids.forEach((id) => { dom[id] = document.getElementById(id); });
   }
@@ -3711,6 +3720,14 @@
 
     // Buttons
     dom['btn-start-game'].addEventListener('click', startGame);
+    dom['btn-ad-start'].addEventListener('click', () => {
+      window.triggerRewardedAd('start_bonus', () => {
+        state.records.bestScore += 500;
+        saveRecords();
+        AudioEngine.kaChing();
+        showToast('🎬 +500 Bonus Points Added to Record!');
+      });
+    });
     dom['btn-mute-start'].addEventListener('click', toggleMute);
     dom['btn-mute-hud'].addEventListener('click', toggleMute);
     dom['btn-shorts-toggle'].addEventListener('click', toggleShortsMode);
@@ -3754,13 +3771,14 @@
     dom['btn-ad-double'].addEventListener('click', () => {
       window.triggerRewardedAd('double_tips', () => {
         state.adDoubleUsed = true;
-        state.tips *= 2;
-        state.score += state.tips;
-        dom['end-tips'].textContent = `+₹${state.tips} (2X!)`;
+        const bonus = Math.max(250, state.tips);
+        state.tips += bonus;
+        state.score += bonus;
+        dom['end-tips'].textContent = `+₹${state.tips} (AD BONUS!)`;
         dom['end-score'].textContent = Math.floor(state.score).toLocaleString();
         dom['btn-ad-double'].disabled = true;
         AudioEngine.kaChing();
-        showToast('🎬 2x Tips Unlocked!');
+        showToast(`🎬 +₹${bonus} Ad Bonus Tips Unlocked!`);
       });
     });
 
@@ -3823,14 +3841,115 @@
   }
 
   /* ==========================================================================
-     11. CRAZYGAMES / POKI SDK PLACEHOLDER HOOK
+     11. REWARDED AD PLAYER & MONETIZATION SDK HOOKS
      ========================================================================== */
+  const AD_SPOTS = [
+    {
+      headline: '☕ SHARMA JI CHAI POINT — 2X KADAK!',
+      copy: 'Thak gaye red light pe khade khade? Ek cup cutting chai aur free dhaniya!'
+    },
+    {
+      headline: '🛵 PAPA KI PARI DRIVING SCHOOL',
+      copy: 'No brakes, full horn! Indicator optional, confidence 100%!'
+    },
+    {
+      headline: '📉 CRYPTO BHAIYA RECOVERY FUND',
+      copy: 'Portfolio red hai? Kam se kam game mein toh tips double kar lo boss!'
+    }
+  ];
+
+  let activeAdTimer = null;
+
+  function closeAdModal() {
+    if (activeAdTimer) {
+      clearInterval(activeAdTimer);
+      activeAdTimer = null;
+    }
+    if (dom['ad-modal']) dom['ad-modal'].classList.add('hidden');
+  }
+
   window.triggerRewardedAd = function (rewardType, onRewardSuccess) {
     AudioEngine.click();
-    showToast(`🎬 [SDK Hook] Playing Rewarded Ad (${rewardType})...`);
-    setTimeout(() => {
+
+    // 1. CrazyGames SDK v2/v3 (auto-active if hosted on CrazyGames)
+    if (window.CrazyGames && window.CrazyGames.SDK && window.CrazyGames.SDK.ad) {
+      try {
+        window.CrazyGames.SDK.ad.requestAd('rewarded', {
+          adFinished: () => { if (typeof onRewardSuccess === 'function') onRewardSuccess(); },
+          adError: () => showToast('⚠️ Ad not available right now, try again!')
+        });
+        return;
+      } catch (e) {}
+    }
+
+    // 2. Poki SDK (auto-active if hosted on Poki)
+    if (window.PokiSDK && typeof window.PokiSDK.rewardedBreak === 'function') {
+      window.PokiSDK.rewardedBreak().then((withReward) => {
+        if (withReward && typeof onRewardSuccess === 'function') onRewardSuccess();
+      });
+      return;
+    }
+
+    // 3. Google AdSense H5 Games (if adBreak script is loaded in index.html)
+    if (typeof window.adBreak === 'function') {
+      window.adBreak({
+        type: 'reward',
+        name: rewardType,
+        beforeReward: (showAdFn) => showAdFn(),
+        adViewed: () => { if (typeof onRewardSuccess === 'function') onRewardSuccess(); },
+        adDismissed: () => showToast('⚠️ Watch the full ad to claim your reward!')
+      });
+      return;
+    }
+
+    // 4. Optional Direct SmartLink / Adsterra / Monetag URL (opens real paying ad tab)
+    if (AD_CONFIG.directAdUrl) {
+      window.open(AD_CONFIG.directAdUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // 5. Built-in 5-second Rewarded Ad Player Modal
+    closeAdModal();
+    const spot = AD_SPOTS[Math.floor(Math.random() * AD_SPOTS.length)];
+    const totalSec = AD_CONFIG.rewardDurationSec;
+    let remaining = totalSec;
+
+    dom['ad-brand-headline'].textContent = spot.headline;
+    dom['ad-brand-copy'].textContent = spot.copy;
+    dom['ad-countdown'].textContent = `${remaining}s`;
+    dom['ad-progress-fill'].style.width = '0%';
+    dom['btn-ad-claim'].disabled = true;
+    dom['btn-ad-claim'].textContent = `⏳ WAIT ${remaining}s...`;
+    dom['ad-modal'].classList.remove('hidden');
+
+    dom['btn-ad-claim'].onclick = () => {
+      AudioEngine.click();
+      closeAdModal();
       if (typeof onRewardSuccess === 'function') onRewardSuccess();
-    }, 600);
+    };
+
+    dom['btn-ad-close'].onclick = () => {
+      AudioEngine.click();
+      closeAdModal();
+      showToast('⚠️ Ad skipped — no reward granted.');
+    };
+
+    activeAdTimer = setInterval(() => {
+      remaining -= 1;
+      const pct = Math.min(100, ((totalSec - remaining) / totalSec) * 100);
+      dom['ad-progress-fill'].style.width = `${pct}%`;
+
+      if (remaining <= 0) {
+        clearInterval(activeAdTimer);
+        activeAdTimer = null;
+        dom['ad-countdown'].textContent = 'READY!';
+        dom['btn-ad-claim'].disabled = false;
+        dom['btn-ad-claim'].textContent = '✅ CLAIM REWARD!';
+        AudioEngine.ding();
+      } else {
+        dom['ad-countdown'].textContent = `${remaining}s`;
+        dom['btn-ad-claim'].textContent = `⏳ WAIT ${remaining}s...`;
+      }
+    }, 1000);
   };
 
   /* ==========================================================================

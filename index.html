@@ -45,6 +45,7 @@
       <div class="brand-pill">🇮🇳 100% PROCEDURAL 3D • 60 FPS</div>
       <div class="top-actions">
         <div id="best-record-badge" class="record-badge">🏆 BEST: 0 PTS</div>
+        <button id="btn-ad-start" class="nb-btn nb-btn-sm nb-green" type="button" title="Watch Ad for +500 Score Bonus">🎬 WATCH AD (+500)</button>
         <button id="btn-mute-start" class="nb-btn nb-btn-sm nb-yellow" type="button" title="Toggle Sound & Voice">🔊 SOUND ON</button>
       </div>
     </div>
@@ -319,6 +320,28 @@
           <button id="btn-switch-city" class="nb-btn nb-orange" type="button">🏙️ SWITCH CITY</button>
           <button id="btn-copy-score" class="nb-btn nb-white" type="button">📋 COPY SCORE</button>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== REWARDED AD PLAYER MODAL ==================== -->
+  <section id="ad-modal" class="screen-overlay modal-backdrop hidden">
+    <div class="nb-card modal-card ad-modal-card">
+      <div class="ad-top-bar">
+        <span class="nb-chip nb-yellow">📺 SPONSORED AD</span>
+        <span id="ad-countdown" class="ad-timer-pill">5s</span>
+      </div>
+      <div id="ad-slot-container" class="ad-slot-box">
+        <div class="ad-parody-tag">SPONSOR SLOT • CONNECT ADSENSE / ADSTERRA / CRAZYGAMES</div>
+        <div id="ad-brand-headline" class="ad-headline">🛵 CHAI &amp; NITRO MEGA SALE!</div>
+        <p id="ad-brand-copy" class="ad-copy">Watch this ad to unlock your in-game reward. Connect your Ad Network URL or SDK in <code>AD_CONFIG</code> to earn real revenue per click!</p>
+      </div>
+      <div class="ad-progress-track">
+        <div id="ad-progress-fill" class="ad-progress-fill"></div>
+      </div>
+      <div class="ad-actions">
+        <button id="btn-ad-claim" class="nb-btn nb-green" type="button" disabled>⏳ WAIT 5s...</button>
+        <button id="btn-ad-close" class="nb-btn nb-white" type="button">✕ SKIP</button>
       </div>
     </div>
   </section>
