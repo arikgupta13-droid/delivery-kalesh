@@ -418,24 +418,45 @@
     'Oye! Aankhein ghar pe chhod aaya kya?',
     'Bhai bhai bhai... gaye paise!',
     'Seedha thok diya boss, full power!',
-    'Bro, driving licence kisne diya tujhe? Mela se?'
+    'Bro, driving licence kisne diya tujhe? Mela se?',
+    'Wah kya scene hai! Seedha thok diya boss!',
+    'Paisa barbaad! Box mein biryani bikhar gayi!',
+    'Utha le re baba... isko nahi, mujhe utha le!',
+    'System hang kar diya bhai ne!',
+    'Aayein? Baingan! Break kahan gaya?!',
+    'Chhoti bacchi ho kya? Road pe dekha nahi!',
+    'Arey [BEEP]... dekh ke chala na yaar!',
+    'Bada [BEEP] driver nikla tu toh!'
   ];
 
   const CHALLAN_ROASTS = [
     'Oye hero! Signal tere chacha ka hai kya?',
     'Challan kat gaya boss! Papa ko mat batana!',
-    'Khatam, tata, bye-bye! Paanch sau gaye!'
+    'Khatam, tata, bye-bye! Paanch sau gaye!',
+    'Gaddari karbe? Police uncle ne photo kheench li!'
   ];
 
   const COW_ROASTS = [
     'Side ho ja mata ji, order thanda ho raha hai!',
-    'Bhai cow ko VIP pass mila hai kya?'
+    'Bhai cow ko VIP pass mila hai kya?',
+    'Aayein? Cow bhi road pe adda maar rahi hai!'
   ];
 
   const BOOST_ROASTS = [
     'Oho! Kya cut maara hai boss!',
     'Heavy driver bhai, heavy driver!',
-    'Nitro on! Ab dekho asli tufaan!'
+    'Nitro on! Ab dekho asli tufaan!',
+    'Jalwa hai hamara! Full speed!',
+    'System faad diya bhai!'
+  ];
+
+  const CRASH_MEME_STAMPS = [
+    'WAH KYA SCENE HAI!',
+    'PAISA BARBAAD!',
+    'UTHA LE RE BABA!',
+    'SYSTEM HANG!',
+    'AAYEIN? BAINGAN!',
+    'EMOTIONAL DAMAGE!'
   ];
 
   const VOICE_ROASTS = [
@@ -942,6 +963,28 @@
       this.playTone(95, 0.5, 'triangle', 0.2, 28);
     },
 
+    censorBleep(delay = 0) {
+      this.init();
+      this.playTone(1000, 0.34, 'sine', 0.16, null, delay);
+    },
+
+    sadMemeRiff() {
+      this.init();
+      // Dramatic 4-note minor viral meme synth drop
+      const notes = [329.63, 293.66, 261.63, 246.94];
+      notes.forEach((freq, idx) => {
+        this.playTone(freq, 0.24, 'triangle', 0.13, freq * 0.96, idx * 0.17);
+      });
+    },
+
+    dramaticSting() {
+      this.init();
+      this.playTone(440, 0.11, 'sawtooth', 0.12, null, 0);
+      this.playTone(415, 0.11, 'sawtooth', 0.12, null, 0.12);
+      this.playTone(392, 0.11, 'sawtooth', 0.12, null, 0.24);
+      this.playTone(587, 0.28, 'sawtooth', 0.14, null, 0.36);
+    },
+
     ringtone() {
       this.init();
       const notes = [880, 1046, 880, 1174, 1046, 880];
@@ -1080,7 +1123,13 @@
         window.speechSynthesis.cancel();
         this.clearDuck();
 
-        const u = new SpeechSynthesisUtterance(text);
+        const hasBleep = text.includes('[BEEP]');
+        const cleanSpoken = hasBleep ? text.replace('[BEEP]', '...') : text;
+        if (hasBleep) {
+          AudioEngine.censorBleep(0.28);
+        }
+
+        const u = new SpeechSynthesisUtterance(cleanSpoken);
         const chosen = this.getActiveVoice();
         if (chosen) u.voice = chosen;
 
@@ -1090,7 +1139,7 @@
         u.volume = 0.96;
 
         AudioEngine.setVoiceDuck(true);
-        const safetyMs = Math.max(1800, Math.min(6500, text.length * 95));
+        const safetyMs = Math.max(1800, Math.min(6500, cleanSpoken.length * 95));
         this.duckTimeout = setTimeout(() => this.clearDuck(), safetyMs);
 
         u.onend = () => this.clearDuck();
@@ -2306,13 +2355,14 @@
   }
 
   function triggerMemeMoment(stampText, subText) {
-    state.memeFreezeTimer = 0.52;
+    state.memeFreezeTimer = 0.56;
     state.hitStopTimer = 0.14;
     document.body.classList.add('meme-freeze');
     dom['meme-stamp'].textContent = stampText;
     dom['meme-sub'].textContent = subText;
     dom['meme-overlay'].classList.remove('hidden');
     AudioEngine.bassDrop();
+    AudioEngine.sadMemeRiff();
   }
 
   function triggerCustomerCall(isBoss = false) {
@@ -2351,6 +2401,7 @@
     dom['phone-call-card'].classList.remove('hidden');
 
     AudioEngine.ringtone();
+    if (cust.isBoss) AudioEngine.dramaticSting();
     VoiceRoasts.speak(cust.spoken, true, cust.voiceProfile || 'narrator');
   }
 
@@ -2673,8 +2724,11 @@
     state.score = Math.max(0, state.score - (heavy ? 150 : 60));
 
     AudioEngine.crash();
-    showComicPopup(memeStamp, state.px, 2.2, state.pz, '#ff2a4b');
-    VoiceRoasts.speakCategory('crash', false);
+    const spokenCrash = VoiceRoasts.speakCategory('crash', false);
+    const popupStamp = (spokenCrash && spokenCrash.includes('[BEEP]'))
+      ? 'AREY *BEEP*!! 🤬'
+      : memeStamp;
+    showComicPopup(popupStamp, state.px, 2.2, state.pz, '#ff2a4b');
 
     for (let i = 0; i < 16; i++) {
       spawnParticle(
@@ -2686,7 +2740,8 @@
     }
 
     if (heavy) {
-      triggerMemeMoment(memeStamp, `${sourceName} se takkar!`);
+      const viralStamp = CRASH_MEME_STAMPS[Math.floor(Math.random() * CRASH_MEME_STAMPS.length)];
+      triggerMemeMoment(viralStamp, `${sourceName} se takkar!`);
     }
 
     // Drop parcel in Race / Deathmatch if holding it
