@@ -251,8 +251,9 @@
       name: 'Sharma Ji Ka Beta',
       avatar: '🤓',
       order: '1x IIT JEE Rank #1 Soup',
-      note: 'Mera dost 99.9% laya hai, tu 2 min late kaise?',
-      spoken: 'Mera dost 99.9 percent laya hai, tum do minute late kaise ho gaye?',
+      note: 'Bhai jaldi aa yaar... mera mock test start hone wala hai!',
+      spoken: 'Bhai jaldi aa yaar... mera mock test start hone wala hai!',
+      voiceProfile: 'techbro',
       tip: 501,
       tipDisplay: '₹501',
       review: 'Fast delivery, almost as fast as my JEE percentile!',
@@ -262,8 +263,9 @@
       name: 'Pados Wali Aunty (CCTV)',
       avatar: '👵',
       order: '2x Gossip Chai & Samosa',
-      note: 'Lift kharab hai, 4th floor bhag ke aa, aur package kitna hai?',
-      spoken: 'Lift kharab hai beta, fourth floor bhaag ke aao! Aur salary kitni hai?',
+      note: 'Beta, samosa garam lana... aur zara bata, teri salary kitni hai?',
+      spoken: 'Beta, samosa garam lana... aur zara bata, teri salary kitni hai?',
+      voiceProfile: 'aunty',
       tip: 2,
       tipDisplay: '₹2 + Asheerwad',
       review: 'Chai garma-garam thi, par ladke ne Shaadi ka biodata nahi diya.',
@@ -273,8 +275,9 @@
       name: 'Mummy Ji (Flying Chappal)',
       avatar: '🩴',
       order: '1x Free Dhaniya',
-      note: 'Agar dhaniya free nahi laya toh ghar mat aana!',
-      spoken: 'Agar dhaniya free nahi laaye toh aaj ghar mat aana!',
+      note: 'Sunn! Agar sabzi wale ne free dhaniya nahi diya... toh ghar mat aana!',
+      spoken: 'Sunn! Agar sabzi wale ne free dhaniya nahi diya... toh ghar mat aana!',
+      voiceProfile: 'aunty',
       tip: 100,
       tipDisplay: '₹0 Survival Bonus',
       review: 'Dhaniya mil gaya, aaj chappal cancel!',
@@ -284,8 +287,9 @@
       name: 'Bangalore Tech Bro',
       avatar: '🧑‍💻',
       order: '1x Oat Milk Cold Brew',
-      note: 'Ping me on Slack when near the gate. Building a SaaS.',
-      spoken: 'Bro ping me on Slack when near the gate, I am deploying production.',
+      note: "Bro, ping me on Slack when you're at the gate... literally shipping an AI right now.",
+      spoken: "Bro, ping me on Slack when you're at the gate... literally shipping an AI right now.",
+      voiceProfile: 'techbro',
       tip: 250,
       tipDisplay: '₹250 + Exposure',
       review: '10x delivery velocity. Disrupting the scooter paradigm!',
@@ -295,8 +299,9 @@
       name: 'Angry Uncle (Morning Walk)',
       avatar: '🧔',
       order: '1x BP Tablet & Black Coffee',
-      note: 'Horn mat bajana, mera kutta darr jata hai!',
-      spoken: 'Oye horn mat bajana! Mera kutta darr jaata hai!',
+      note: 'Oye, horn mat bajana... mera kutta darr jata hai!',
+      spoken: 'Oye, horn mat bajana... mera kutta darr jaata hai yaar!',
+      voiceProfile: 'authority',
       tip: 100,
       tipDisplay: '₹100',
       review: 'Horn bajaya par coffee time pe aayi. Good boy.',
@@ -306,8 +311,9 @@
       name: 'College Hostel Gang',
       avatar: '🍜',
       order: '12x Midnight Maggi',
-      note: 'Gate guard ko bolna birthday party hai. Split in 6.',
-      spoken: 'Bhaiya gate guard ko bolna birthday party hai! Jaldi aao!',
+      note: 'Bhai please extra masala rakhna, kal exam hai aur neend ud gayi hai!',
+      spoken: 'Bhai please extra masala rakhna, kal exam hai aur neend ud gayi hai!',
+      voiceProfile: 'techbro',
       tip: 40,
       tipDisplay: '₹40 Coins',
       review: 'Hostel mess se bachane ke liye shukriya legend!',
@@ -318,7 +324,8 @@
       avatar: '📉',
       order: '1x Plain Khichdi',
       note: 'Tip Dogecoin mein dunga, promise.',
-      spoken: 'Bhai portfolio red hai, tip Dogecoin mein bhej dunga promise!',
+      spoken: 'Bhai portfolio red hai... tip Dogecoin mein bhej dunga, pakka!',
+      voiceProfile: 'techbro',
       tip: 5,
       tipDisplay: '0.0001 Coin',
       review: 'To the moon! (Bas scooter crash mat karna)',
@@ -329,7 +336,8 @@
       avatar: '💪',
       order: '40x Boiled Eggs',
       note: "Don't shake the eggs, protein nikal jayega!",
-      spoken: 'Bro eggs mat hilana, saara protein leak ho jayega!',
+      spoken: 'Bro, eggs mat hilana... saara protein leak ho jayega!',
+      voiceProfile: 'authority',
       tip: 300,
       tipDisplay: '₹300',
       review: 'Zero protein wasted. Pure gains delivery!',
@@ -339,8 +347,9 @@
       name: 'Secret Crush',
       avatar: '😍',
       order: '1x Extra Cheese Pizza',
-      note: 'Cute delivery boy bhejna please.',
-      spoken: 'Hi! Extra cheese pizza jaldi le aana please!',
+      note: 'Hii... jaldi aa jao na, bhookh lagi hai!',
+      spoken: 'Hii... jaldi aa jao na, bhookh lagi hai!',
+      voiceProfile: 'crush',
       tip: 1000,
       tipDisplay: '₹1000 + ❤️',
       review: '5 stars! Helmet mein bhi hero lag rahe the!',
@@ -351,7 +360,8 @@
       avatar: '👮',
       order: '1x Cutting Chai & Bun Maska',
       note: 'Helmet pehen ke aana warna ₹1000 challan!',
-      spoken: 'Ae rider! Helmet check kar ke aana warna ek hazaar challan!',
+      spoken: 'Ae rider! Helmet pehen ke aana... warna seedha hazaar ka challan!',
+      voiceProfile: 'authority',
       tip: 150,
       tipDisplay: 'Zero Challan Pass',
       review: 'Chai kadak thi! Agla signal maaf kiya!',
@@ -362,7 +372,8 @@
       avatar: '🍛',
       order: '1x Missing Paneer Dish',
       note: 'Baraat gate pe khadi hai! Phupha ji gussa hain!',
-      spoken: 'Jaldi bhaago bhai! Baraat gate pe hai aur Phupha ji gussa hain!',
+      spoken: 'Jaldi bhaago bhai! Baraat gate pe khadi hai... aur Phupha ji gussa hain!',
+      voiceProfile: 'narrator',
       tip: 750,
       tipDisplay: '₹750',
       review: 'Phupha ji paneer kha ke maan gaye! Shaadi bach gayi!',
@@ -373,7 +384,8 @@
       avatar: '👻',
       order: '1x Oil Can',
       note: 'Drop at haunted bungalow, ring bell 3 times.',
-      spoken: 'Bungalow ke bahar rakh dena aur ghanti teen baar bajana...',
+      spoken: 'Bungalow ke bahar rakh dena... aur ghanti... teen baar bajana...',
+      voiceProfile: 'ghost',
       tip: 666,
       tipDisplay: '₹666',
       review: 'Spooky fast delivery. Chains feel nicely oiled now.',
@@ -382,11 +394,11 @@
   ];
 
   const WHATSAPP_CHECKINS = [
-    'Bhaiya extra chutney aur tissue rakh liya na?',
-    'Location pin thoda galat hai, banyan tree ke left mudna!',
-    'Scooter tez chalao, mera serial shuru hone wala hai!',
+    'Bhaiya, extra chutney aur tissue rakh liya na?',
+    'Location pin thoda hil gaya hai, banyan tree ke left mudna!',
+    'Scooter tez chalao yaar, mera serial shuru hone wala hai!',
     'Gate pe watchman ko bolna Parcel Wale Bhaiya aaye hain!',
-    'Thoda jaldi karo yaar, bhookh se chakkar aa raha hai!',
+    'Thoda jaldi karo boss, bhookh se chakkar aa raha hai!',
     'Bhaiya 10 rupaye ka khulla leke aana please!',
     'Samosa tedha mat rakhna box mein!'
   ];
@@ -396,32 +408,42 @@
     'Mera rating 4.9 hai!',
     'Slow motion rider!',
     'Challan katega tera!',
-    '10 min mein tera game over!',
+    'Heavy driver aaya!',
     'Helmet tight kar le!',
     'Kalesh king aa gaya!'
   ];
 
+  const CRASH_ROASTS = [
+    'Arey yaar, kya kar raha hai bhai!',
+    'Oye! Aankhein ghar pe chhod aaya kya?',
+    'Bhai bhai bhai... gaye paise!',
+    'Seedha thok diya boss, full power!',
+    'Bro, driving licence kisne diya tujhe? Mela se?'
+  ];
+
+  const CHALLAN_ROASTS = [
+    'Oye hero! Signal tere chacha ka hai kya?',
+    'Challan kat gaya boss! Papa ko mat batana!',
+    'Khatam, tata, bye-bye! Paanch sau gaye!'
+  ];
+
+  const COW_ROASTS = [
+    'Side ho ja mata ji, order thanda ho raha hai!',
+    'Bhai cow ko VIP pass mila hai kya?'
+  ];
+
+  const BOOST_ROASTS = [
+    'Oho! Kya cut maara hai boss!',
+    'Heavy driver bhai, heavy driver!',
+    'Nitro on! Ab dekho asli tufaan!'
+  ];
+
   const VOICE_ROASTS = [
-    'Are bhai bhai bhai! Break kidhar hai scooter ka?',
-    'Itna slow chaloge toh kal tak aayegi biryani!',
-    'Papa ko bol dunga agar phir red light todi toh!',
-    'Gaaye mata ko horn maaro, selfie mat lo!',
-    'Emotional damage! Box mein dal makhani gir gayi!',
-    'Swaha! Nitro maaro, customer bhoot ban gaya!',
-    'Speed dekh ke Dhoom Machale yaad aa gaya!',
-    'Pothole tha ya swimming pool?!',
-    'Kela dekh ke nahi chalate kya bhai?!',
-    'Aaj toh full kalesh hone wala hai!',
-    'Challan katne se pehle nitro daba de!',
-    'Sharma ji ka beta tumse tez cycle chalata hai!',
-    'Cut maarne ke chakkar mein ud jaoge!',
-    'Bhaiya ye scooter hai, fighter jet nahi!',
-    'Delivery boy ya stuntman?!',
-    'Traffic signal decoration ke liye nahi laga hai!',
-    'Customer ne 1-star ready rakha hai!',
-    'Ek aur crash aur mummy chappal phenkegi!',
-    'Horn bajao Desh bachao!',
-    'Ultra pro max driving, bilkul zero control!'
+    ...CRASH_ROASTS,
+    ...BOOST_ROASTS,
+    'Arey bhai... kela dekh ke nahi chalate kya?',
+    'Pothole tha ya swimming pool, boss?!',
+    'Emotional damage! Box mein dal makhani gir gayi!'
   ];
 
   /* ==========================================================================
@@ -740,6 +762,7 @@
   const AudioEngine = {
     ctx: null,
     muted: false,
+    voiceDuck: false,
     engineOsc: null,
     engineGain: null,
     nitroGain: null,
@@ -785,7 +808,12 @@
       }
       if (flag && window.speechSynthesis) {
         try { window.speechSynthesis.cancel(); } catch (e) {}
+        this.voiceDuck = false;
       }
+    },
+
+    setVoiceDuck(active) {
+      this.voiceDuck = !!active;
     },
 
     updateEngine(speedRatio, active, isNitro) {
@@ -796,8 +824,9 @@
         return;
       }
       const targetFreq = 54 + speedRatio * 125 + (isNitro ? 55 : 0);
+      const duckMult = this.voiceDuck ? 0.4 : 1.0; // Duck engine hum by 60% while speaking
       this.engineOsc.frequency.setTargetAtTime(targetFreq, now, 0.06);
-      this.engineGain.gain.setTargetAtTime(0.035 + speedRatio * 0.04, now, 0.06);
+      this.engineGain.gain.setTargetAtTime((0.035 + speedRatio * 0.04) * duckMult, now, 0.05);
     },
 
     playTone(freq, dur, type = 'sine', vol = 0.14, slideTo = null, delay = 0) {
@@ -935,33 +964,158 @@
   };
 
   /* ==========================================================================
-     5. VOICE ROASTS (Web Speech API - Non-Overlapping)
+     5. VOICE ROASTS (Smart Voice Picker, Character Profiles & Audio Ducking)
      ========================================================================== */
+  const VOICE_PROFILES = {
+    aunty: { pitch: 1.12, rate: 1.08 },
+    authority: { pitch: 0.85, rate: 0.98 },
+    techbro: { pitch: 1.02, rate: 1.15 },
+    ghost: { pitch: 0.72, rate: 0.85 },
+    crush: { pitch: 1.10, rate: 1.02 },
+    narrator: { pitch: 1.02, rate: 1.06 }
+  };
+
   const VoiceRoasts = {
     lastSpokenAt: 0,
+    rankedVoices: [],
+    bestVoice: null,
+    manualVoiceURI: null,
+    duckTimeout: null,
 
-    speak(text, priority = false) {
+    scoreVoice(v) {
+      const name = v.name || '';
+      const lang = v.lang || '';
+      let score = 0;
+
+      // Top-tier Indian / Hindi / Natural neural voices
+      if (/Microsoft\s*(Neerja|Prabhat|Swara|Madhur)/i.test(name)) score += 140;
+      if (/Google\s*(हिन्दी|Hindi|Indian)/i.test(name)) score += 135;
+      if (/(Rishi|Lekha|Veena|Heera|Kalpana)/i.test(name)) score += 115;
+      if (/Google\s*(UK|US)\s*English/i.test(name)) score += 100;
+      if (/Samantha/i.test(name)) score += 95;
+      if (/(Natural|Online|Neural)/i.test(name)) score += 85;
+      if (/Google/i.test(name)) score += 50;
+
+      // Language fallbacks: en-IN -> hi-IN -> en-GB / en-US
+      if (/^en[-_]IN$/i.test(lang)) score += 60;
+      else if (/^hi[-_]IN$/i.test(lang)) score += 50;
+      else if (/^en[-_](GB|US|AU)$/i.test(lang)) score += 30;
+      else if (/^en/i.test(lang)) score += 15;
+
+      // Penalize harsh robotic local synths
+      if (/(eSpeak|Festival|Desktop)/i.test(name)) score -= 25;
+      return score;
+    },
+
+    init() {
+      if (!('speechSynthesis' in window)) return;
+      this.refreshVoices();
+      window.speechSynthesis.onvoiceschanged = () => this.refreshVoices();
+    },
+
+    refreshVoices() {
+      if (!('speechSynthesis' in window)) return;
+      let list = [];
+      try {
+        list = window.speechSynthesis.getVoices() || [];
+      } catch (e) {
+        list = [];
+      }
+      if (!list.length) return;
+
+      this.rankedVoices = list
+        .map((v) => ({ voice: v, score: this.scoreVoice(v) }))
+        .sort((a, b) => b.score - a.score)
+        .map((item) => item.voice);
+
+      this.bestVoice = this.rankedVoices[0] || null;
+      this.populateVoiceDropdown();
+    },
+
+    populateVoiceDropdown() {
+      const sel = dom['voice-select'];
+      if (!sel) return;
+      const currentVal = this.manualVoiceURI || (this.bestVoice ? this.bestVoice.voiceURI : '');
+      sel.innerHTML = '';
+
+      this.rankedVoices.slice(0, 24).forEach((v, idx) => {
+        const opt = document.createElement('option');
+        opt.value = v.voiceURI;
+        const star = idx === 0 ? ' ★ (Auto-Best)' : '';
+        opt.textContent = `${v.name} (${v.lang})${star}`;
+        sel.appendChild(opt);
+      });
+
+      if (currentVal && Array.from(sel.options).some((o) => o.value === currentVal)) {
+        sel.value = currentVal;
+      }
+    },
+
+    getActiveVoice() {
+      if (this.manualVoiceURI) {
+        const found = this.rankedVoices.find((v) => v.voiceURI === this.manualVoiceURI);
+        if (found) return found;
+      }
+      return this.bestVoice;
+    },
+
+    clearDuck() {
+      if (this.duckTimeout) {
+        clearTimeout(this.duckTimeout);
+        this.duckTimeout = null;
+      }
+      AudioEngine.setVoiceDuck(false);
+    },
+
+    speak(text, priority = false, profileKey = 'narrator') {
       if (AudioEngine.muted) return;
       if (!('speechSynthesis' in window)) return;
       const now = performance.now();
-      if (!priority && now - this.lastSpokenAt < 3800) return;
+      if (!priority && now - this.lastSpokenAt < 3400) return;
       this.lastSpokenAt = now;
+
+      if (!this.rankedVoices.length) this.refreshVoices();
+
       try {
         window.speechSynthesis.cancel();
+        this.clearDuck();
+
         const u = new SpeechSynthesisUtterance(text);
-        const voices = window.speechSynthesis.getVoices();
-        const indian = voices.find((v) => /en-IN|hi-IN/i.test(v.lang));
-        if (indian) u.voice = indian;
-        u.rate = 1.08;
-        u.pitch = 1.05;
-        u.volume = 0.9;
+        const chosen = this.getActiveVoice();
+        if (chosen) u.voice = chosen;
+
+        const profile = VOICE_PROFILES[profileKey] || VOICE_PROFILES.narrator;
+        u.pitch = profile.pitch;
+        u.rate = profile.rate;
+        u.volume = 0.96;
+
+        AudioEngine.setVoiceDuck(true);
+        const safetyMs = Math.max(1800, Math.min(6500, text.length * 95));
+        this.duckTimeout = setTimeout(() => this.clearDuck(), safetyMs);
+
+        u.onend = () => this.clearDuck();
+        u.onerror = () => this.clearDuck();
+
         window.speechSynthesis.speak(u);
-      } catch (e) {}
+      } catch (e) {
+        this.clearDuck();
+      }
+    },
+
+    speakCategory(category, priority = false) {
+      const bank = category === 'crash' ? CRASH_ROASTS
+        : category === 'challan' ? CHALLAN_ROASTS
+        : category === 'cow' ? COW_ROASTS
+        : category === 'boost' ? BOOST_ROASTS
+        : VOICE_ROASTS;
+      const line = bank[Math.floor(Math.random() * bank.length)];
+      this.speak(line, priority, 'narrator');
+      return line;
     },
 
     randomRoast() {
       const line = VOICE_ROASTS[Math.floor(Math.random() * VOICE_ROASTS.length)];
-      this.speak(line, false);
+      this.speak(line, false, 'narrator');
     }
   };
 
@@ -1058,7 +1212,8 @@
       'btn-call-accept', 'btn-call-decline',
       'touch-controls', 'touch-steer-left', 'touch-steer-right',
       'touch-horn', 'touch-taunt', 'touch-nitro', 'touch-brake', 'touch-gas',
-      'pause-screen', 'btn-resume', 'btn-photo-mode', 'btn-restart-pause', 'btn-menu-pause', 'photo-mode-hint',
+      'pause-screen', 'voice-select', 'btn-test-voice',
+      'btn-resume', 'btn-photo-mode', 'btn-restart-pause', 'btn-menu-pause', 'photo-mode-hint',
       'end-screen', 'end-outcome-banner', 'end-brand-name', 'end-rider', 'end-city', 'end-mode',
       'end-time', 'end-score', 'end-highscore', 'end-tips', 'end-challans', 'end-cows',
       'end-crashes', 'end-stars', 'end-review-text',
@@ -2168,8 +2323,9 @@
         name: 'MUMMY JI (14 Missed Calls)',
         avatar: '🩴',
         order: '1x Free Dhaniya + Ghar Aaja',
-        note: 'Phone nahi uthaya toh flying chappal speed pe aayegi!',
-        spoken: 'Hello! Beta chautha phone hai! Dhaniya leke ghar aao abhi!',
+        note: 'Sunn! Chautha phone hai... free dhaniya leke ghar aaja!',
+        spoken: 'Sunn! Chautha phone hai... free dhaniya leke ghar aaja, warna flying chappal aayegi!',
+        voiceProfile: 'aunty',
         tip: 300,
         tipDisplay: '₹300 + No Chappal',
         review: 'Dhaniya time pe aaya, aaj bach gaya!',
@@ -2195,7 +2351,7 @@
     dom['phone-call-card'].classList.remove('hidden');
 
     AudioEngine.ringtone();
-    VoiceRoasts.speak(cust.spoken, true);
+    VoiceRoasts.speak(cust.spoken, true, cust.voiceProfile || 'narrator');
   }
 
   function resolveCustomerCall(accepted, timedOut = false) {
@@ -2227,11 +2383,11 @@
         state.score = Math.max(0, state.score - 150);
         showComicPopup('EMOTIONAL DAMAGE!', state.px, 2.5, state.pz, '#ff2a4b');
         showToast('🩴 Mummy Ji Ignored! -150 Kalesh');
-        VoiceRoasts.speak('Beta aaj tu ghar mat aana! Chappal ready hai!', true);
+        VoiceRoasts.speak('Aaj tu ghar mat aana! Chappal ready rakhi hai maine!', true, 'aunty');
       } else if (!timedOut) {
         state.score = Math.max(0, state.score - 100);
         showToast('⭐ Customer ne 1-star de diya bina order liye! -100 Kalesh');
-        VoiceRoasts.speak('Order cancel kiya? One star rating pakka!', true);
+        VoiceRoasts.speak('Order cancel kiya? One star rating pakka boss!', true, 'narrator');
         state.nextCallDelay = 2.0;
       }
     }
@@ -2518,7 +2674,7 @@
 
     AudioEngine.crash();
     showComicPopup(memeStamp, state.px, 2.2, state.pz, '#ff2a4b');
-    VoiceRoasts.randomRoast();
+    VoiceRoasts.speakCategory('crash', false);
 
     for (let i = 0; i < 16; i++) {
       spawnParticle(
@@ -2663,6 +2819,7 @@
     if (wantsNitro && !state.isNitro) {
       AudioEngine.nitroWhoosh();
       showComicPopup('NITRO!! 🔥', state.px, 2.0, state.pz, '#00e5ff');
+      VoiceRoasts.speak('Nitro on! Ab dekho asli tufaan!', false, 'narrator');
     }
     state.isNitro = wantsNitro;
     if (state.isNitro) {
@@ -2873,8 +3030,8 @@
             setTimeout(() => dom['screen-flash'].classList.add('hidden'), 280);
             showToast('🚨 E-CHALLAN: ₹500! (Papa ko bol dunga)');
             showComicPopup('CHALLAN ₹500!', state.px, 2.8, state.pz, '#ff2a4b');
-            triggerMemeMoment('WASTED: ₹500', 'RED LIGHT TODI! PAPA KO BOL DUNGA');
-            VoiceRoasts.speak('Red light todi? Papa ko bol dunga, paanch sau challan!', true);
+            triggerMemeMoment('WASTED: ₹500', 'SIGNAL TERE CHACHA KA HAI KYA?');
+            VoiceRoasts.speakCategory('challan', true);
           }
         }
       }
@@ -2975,6 +3132,7 @@
         state.nitro = Math.min(100, state.nitro + 12);
         AudioEngine.nearMissWhoosh();
         showComicPopup('NEAR MISS! +100', state.px, 2.3, state.pz, '#00e5ff');
+        VoiceRoasts.speakCategory('boost', false);
       }
     });
 
@@ -2990,6 +3148,7 @@
         state.score += 120;
         AudioEngine.moo();
         showComicPopup('MOO! +120', a.x, 2.5, a.z, '#00e5ff');
+        VoiceRoasts.speakCategory('cow', false);
       }
 
       a.group.position.set(a.x, 0, a.z);
@@ -3045,7 +3204,7 @@
           state.score += 180;
           AudioEngine.screech();
           showComicPopup('360 KALESH!!', state.px, 2.8, state.pz, '#ffd600');
-          VoiceRoasts.speak('Kela dekh ke nahi chalate kya bhai?!', false);
+          VoiceRoasts.speak('Arey bhai... kela dekh ke nahi chalate kya?', false, 'narrator');
         }
       }
     });
@@ -3407,6 +3566,7 @@
     AudioEngine.init();
     const next = !AudioEngine.muted;
     AudioEngine.setMuted(next);
+    if (next) VoiceRoasts.clearDuck();
     dom['btn-mute-start'].textContent = next ? '🔇 MUTED' : '🔊 SOUND ON';
     dom['btn-mute-hud'].textContent = next ? '🔇' : '🔊';
   }
@@ -3465,10 +3625,15 @@
       if (e.code === 'KeyH') keys.horn = true;
 
       if (e.code === 'KeyF' && state.phase === 'PLAYING') {
-        const taunts = ['ARE BHAI!', 'SIDE HAT!', 'KALESH KING!', 'CHAI PILA DO!'];
+        const taunts = [
+          'Oye! Side hat bhai!',
+          'Heavy driver aa raha hai!',
+          'Kalesh king on the road!',
+          'Chai pila do boss!'
+        ];
         const line = taunts[Math.floor(Math.random() * taunts.length)];
-        showComicPopup(line, state.px, 2.6, state.pz, '#00e5ff');
-        VoiceRoasts.speak(line, false);
+        showComicPopup(line.toUpperCase(), state.px, 2.6, state.pz, '#00e5ff');
+        VoiceRoasts.speak(line, false, 'narrator');
         state.score += 35;
       }
 
@@ -3500,6 +3665,15 @@
     dom['btn-call-decline'].addEventListener('click', () => resolveCustomerCall(false));
 
     dom['btn-resume'].addEventListener('click', togglePause);
+    dom['voice-select'].addEventListener('change', (e) => {
+      AudioEngine.click();
+      VoiceRoasts.manualVoiceURI = e.target.value;
+      VoiceRoasts.speak('Oho! Heavy driver aa gaya boss!', true, 'narrator');
+    });
+    dom['btn-test-voice'].addEventListener('click', () => {
+      AudioEngine.click();
+      VoiceRoasts.speak('Arey yaar... kya cut maara hai boss! Full power!', true, 'narrator');
+    });
     dom['btn-photo-mode'].addEventListener('click', enterPhotoMode);
     dom['photo-mode-hint'].addEventListener('click', exitPhotoMode);
     dom['btn-restart-pause'].addEventListener('click', () => {
@@ -3609,6 +3783,7 @@
      ========================================================================== */
   function bootstrap() {
     cacheDom();
+    VoiceRoasts.init();
     loadRecords();
     buildStartScreenCards();
     initThree();

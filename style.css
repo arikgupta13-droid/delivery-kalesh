@@ -1137,6 +1137,47 @@ body.shorts-active .hud-bottom-left .quick-hints {
   gap: 10px;
 }
 
+.voice-settings-box {
+  background: #fef9c3;
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  text-align: left;
+}
+
+.voice-label {
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+}
+
+.voice-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.nb-select {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 7px 10px;
+  border: 2.5px solid var(--ink);
+  border-radius: 9px;
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: 2.5px 2.5px 0 var(--ink);
+  outline: none;
+  cursor: pointer;
+}
+
+.nb-select:focus {
+  background: #fffce0;
+}
+
 .photo-mode-hint {
   position: fixed;
   bottom: 18px;
